@@ -13,7 +13,7 @@ class BillingControllerTest {
     void 기본료만_부과() {
         Map<String, Object> result = controller.calc(50, 0);  // 사용량 50 (무료 구간), 할인 0%
         assertEquals(15000, result.get("amount"));           // 기본료 15,000원만
-        assertEquals(99999, result.get("total"));   // 원래 16500 → 일부러 틀린 값
+        assertEquals(16500, result.get("total"));            // + 부가세 1,500원
     }
 
     @Test
